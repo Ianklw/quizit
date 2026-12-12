@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { seededRandom, shuffle } from "./random";
-import { computePoints, QUESTION_TIME_MS } from "./scoring";
+import { isInTime, computePoints, QUESTION_TIME_MS } from "./scoring";
+import { pixelStageUrl } from "./pixel-url";
+import { pointsForStage, STAGE_COUNT, STAGE_INTERVAL_MS, stageAt, type Stage } from "./pixel";
+import { CATEGORY_SLUGS } from "./types";
 import { optionId } from "./token";
 import type { PublicQuestion, Question } from "./types";
 
@@ -12,7 +15,7 @@ export const sessionStateSchema = z.object({
   v: z.literal(1),
   id: z.string().min(8),
   mode: z.literal("classic"),
-  category: z.enum(["handlung", "fakten"]).nullable(),
+  category: z.enum(CATEGORY_SLUGS).nullable(),
   questionIds: z.array(z.string()).min(1),
   index: z.number().int().min(0),
   questionStartedAt: z.number(),
@@ -24,6 +27,8 @@ export const sessionStateSchema = z.object({
       timedOut: z.boolean(),
       responseMs: z.number().int().min(0),
       points: z.number().int().min(0),
+      /** Pixel-Reveal: Stufe, in der geantwortet wurde */
+      revealStage: z.number().int().min(1).max(5).nullable().optional(),
     }),
   ),
 });
@@ -68,6 +73,16 @@ export function toPublicQuestion(state: SessionState, question: Question, secret
     index: state.index,
     total: state.questionIds.length,
     timeLimitMs: QUESTION_TIME_MS,
+    media:
+      question.type === "pixel"
+        ? {
+            kind: "pixel",
+            stageUrls: Array.from({ length: STAGE_COUNT }, (_, i) =>
+              pixelStageUrl(secret, state.id, question.id, (i + 1) as Stage),
+            ),
+            stageIntervalMs: STAGE_INTERVAL_MS,
+          }
+        : undefined,
   };
 }
 
@@ -104,13 +119,20 @@ export function answerQuestion(params: {
   const correctOptionId = optionId(secret, state.id, question.id, question.correct);
   const responseMs = Math.max(0, now - state.questionStartedAt);
   const correct = selectedOptionId !== null && selectedOptionId === correctOptionId;
-  const points = computePoints({ correct, responseMs });
+  const isPixel = question.type === "pixel";
+  const revealStage = isPixel ? stageAt(responseMs) : null;
+  const points = isPixel
+    ? correct && isInTime(responseMs)
+      ? pointsForStage(revealStage as Stage)
+      : 0
+    : computePoints({ correct, responseMs });
   const record: AnswerRecord = {
     questionId,
     correct: correct && points > 0,
     timedOut: selectedOptionId === null || (correct && points === 0),
     responseMs,
     points,
+    ...(isPixel ? { revealStage } : {}),
   };
 
   return {

@@ -33,3 +33,12 @@ describe("summarize", () => {
     expect(summarize(state([0, 0, 0, 0, 0, 0, 0, 0, 0, 200])).rating).toBe("low");
   });
 });
+
+describe("summarize mit Pixel-Reveal", () => {
+  it("nutzt Stufen-Emojis für Pixel-Fragen", () => {
+    const s = state([250, 0]);
+    s.answers[0].revealStage = 1;
+    s.answers[1].revealStage = 3;
+    expect(summarize(s).emojiLine).toBe("🟩⬛");
+  });
+});

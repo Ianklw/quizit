@@ -1,5 +1,6 @@
-export type QuestionType = "plot" | "year" | "director" | "cast";
-export type CategorySlug = "handlung" | "fakten";
+export type QuestionType = "pixel" | "plot" | "year" | "director" | "cast";
+export type CategorySlug = "pixel" | "handlung" | "fakten";
+export const CATEGORY_SLUGS = ["pixel", "handlung", "fakten"] as const satisfies readonly CategorySlug[];
 
 export type Movie = {
   /** Originaltitel */
@@ -20,6 +21,8 @@ export type Question = {
   difficulty: 1 | 2 | 3 | 4 | 5;
   source: string;
   verified: boolean;
+  /** Bild für Pixel-Reveal (Eintrag in media_assets) */
+  mediaAssetId?: string;
 };
 
 /** Was der Client sieht: keine richtige Antwort, Antwort-IDs nicht erratbar. */
@@ -31,8 +34,11 @@ export type PublicQuestion = {
   index: number;
   total: number;
   timeLimitMs: number;
+  /** Pixel-Reveal: signierte URLs der Stufen 1–5, abrufbar erst zur jeweiligen Zeit */
+  media?: { kind: "pixel"; stageUrls: string[]; stageIntervalMs: number };
 };
 
 export function categoryOf(type: QuestionType): CategorySlug {
+  if (type === "pixel") return "pixel";
   return type === "plot" ? "handlung" : "fakten";
 }

@@ -1,3 +1,4 @@
+import { stageEmoji, type Stage } from "./pixel";
 import { resultEmoji } from "./scoring";
 import type { SessionState } from "./session";
 
@@ -13,6 +14,10 @@ export function summarize(state: SessionState) {
     correct,
     total,
     rating,
-    emojiLine: state.answers.map((a) => resultEmoji(a.points)).join(""),
+    emojiLine: state.answers
+      .map((a) =>
+        a.revealStage ? stageEmoji(a.correct ? (a.revealStage as Stage) : null) : resultEmoji(a.points),
+      )
+      .join(""),
   };
 }
