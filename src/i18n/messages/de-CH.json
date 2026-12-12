@@ -44,19 +44,52 @@
     }
   },
   "modes": {
-    "classic": { "name": "Klassisch", "text": "10 Fragen, 4 Antworten" },
-    "timeAttack": { "name": "Zeitdruck", "text": "60 Sekunden, so viele wie möglich" },
-    "survival": { "name": "Survival", "text": "Ein Fehler, und es ist vorbei" },
-    "multiplayer": { "name": "Multiplayer", "text": "Bis zu 8 Spieler mit Lobby-Code" }
+    "classic": {
+      "name": "Klassisch",
+      "text": "10 Fragen, 4 Antworten"
+    },
+    "timeAttack": {
+      "name": "Zeitdruck",
+      "text": "60 Sekunden, so viele wie möglich"
+    },
+    "survival": {
+      "name": "Survival",
+      "text": "Ein Fehler, und es ist vorbei"
+    },
+    "multiplayer": {
+      "name": "Multiplayer",
+      "text": "Bis zu 8 Spieler mit Lobby-Code"
+    }
   },
   "pages": {
-    "categories": { "title": "Kategorien", "text": "Wähle eine Kategorie und einen Spielmodus." },
-    "quiz": { "title": "Quiz", "text": "Der Quiz-Screen folgt in Phase 1." },
-    "result": { "title": "Ergebnis", "text": "Der Ergebnis-Screen folgt in Phase 1." },
-    "leaderboard": { "title": "Rangliste", "text": "Ranglisten folgen in Phase 5." },
-    "profile": { "title": "Profil", "text": "Statistiken, Badges und Verlauf folgen in Phase 5." },
-    "multiplayer": { "title": "Multiplayer", "text": "Lobbys mit 4-stelligem Code folgen in Phase 9." },
-    "admin": { "title": "Admin", "text": "Fragen erstellen und prüfen folgt in Phase 7." },
+    "categories": {
+      "title": "Kategorien",
+      "text": "Wähle eine Kategorie und einen Spielmodus."
+    },
+    "quiz": {
+      "title": "Quiz",
+      "text": "Kurze Runden, schnelles Feedback."
+    },
+    "result": {
+      "title": "Ergebnis",
+      "text": ""
+    },
+    "leaderboard": {
+      "title": "Rangliste",
+      "text": "Ranglisten folgen in Phase 5."
+    },
+    "profile": {
+      "title": "Profil",
+      "text": "Statistiken, Badges und Verlauf folgen in Phase 5."
+    },
+    "multiplayer": {
+      "title": "Multiplayer",
+      "text": "Lobbys mit 4-stelligem Code folgen in Phase 9."
+    },
+    "admin": {
+      "title": "Admin",
+      "text": "Fragen erstellen und prüfen folgt in Phase 7."
+    },
     "imprint": {
       "title": "Impressum",
       "text": "Platzhalter. Die Angaben zum Betreiber werden vor dem Launch ergänzt und juristisch geprüft."
@@ -81,5 +114,45 @@
     "terms": "AGB",
     "tmdbNotice": "Dieses Produkt verwendet die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.",
     "copyright": "© {year} Quizit!"
+  },
+  "quiz": {
+    "modeName": "Klassisch",
+    "intro": "10 Fragen, 4 Antworten, 15 Sekunden pro Frage. Je schneller du richtig liegst, desto mehr Punkte gibt es.",
+    "chooseCategory": "Kategorie",
+    "mixed": "Gemischt",
+    "soon": "bald",
+    "start": "Los geht's",
+    "loading": "Lade …",
+    "progress": "Frage {current} von {total}",
+    "score": "{score} Punkte",
+    "secondsLeft": "{seconds} Sekunden übrig",
+    "correct": "Richtig!",
+    "wrong": "Leider falsch",
+    "timeout": "Zeit abgelaufen",
+    "points": "+{points}",
+    "answersLabel": "Antworten",
+    "errorNoQuestions": "Für diese Auswahl gibt es noch keine freigegebenen Fragen.",
+    "errorGeneric": "Da ist etwas schiefgelaufen. Starte bitte eine neue Runde.",
+    "restart": "Neue Runde",
+    "dailyNotice": "Die Daily Challenge folgt bald. Bis dahin: eine Runde Klassisch."
+  },
+  "result": {
+    "title": "Dein Ergebnis",
+    "points": "Punkte",
+    "correctCount": "{correct} von {total} richtig",
+    "noResult": "Noch kein Ergebnis. Spiel zuerst eine Runde.",
+    "playAgain": "Nochmals spielen",
+    "share": "Ergebnis teilen",
+    "copied": "Kopiert!",
+    "shareText": "Quizit! {mode}: {score} Punkte, {correct}/{total} richtig",
+    "breakdown": "Deine Antworten",
+    "correctAnswer": "Richtige Antwort: {answer}",
+    "timedOut": "Zeit abgelaufen",
+    "rating": {
+      "top": "Kinolegende!",
+      "good": "Starke Leistung!",
+      "ok": "Solide Vorstellung.",
+      "low": "Da geht noch mehr!"
+    }
   }
 }
