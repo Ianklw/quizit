@@ -195,3 +195,38 @@ describe("Pixel-Reveal", () => {
     expect(out.record).toMatchObject({ correct: false, points: 0, revealStage: 1 });
   });
 });
+
+describe("Freitext-Antworten", () => {
+  const pixel: Question = {
+    ...q("t"),
+    type: "pixel",
+    correct: "Der weisse Hai",
+    movie: { title: "Jaws", titleDe: "Der weisse Hai", year: 1975 },
+    mediaAssetId: "x",
+  };
+  const fact: Question = { ...q("f"), type: "year", correct: "1999" };
+  const run = (question: Question, text: string) =>
+    answerQuestion({
+      state: createSession({ id: "spiel-text01", questions: [question], category: null, now: 0 }),
+      question,
+      questionId: question.id,
+      selectedOptionId: null,
+      selectedText: text,
+      now: 1_000,
+      secret: SECRET,
+    }).record;
+
+  it("akzeptiert deutschen und Originaltitel mit kleinen Fehlern", () => {
+    expect(run(pixel, "jaws")).toMatchObject({ correct: true, points: 250 });
+    expect(run(pixel, "Der weiße Hai")).toMatchObject({ correct: true });
+    expect(run(pixel, "Weisser Hai")).toMatchObject({ correct: true });
+  });
+
+  it("lehnt falsche Titel ab, ohne als Zeitüberschreitung zu zählen", () => {
+    expect(run(pixel, "Titanic")).toMatchObject({ correct: false, points: 0, timedOut: false });
+  });
+
+  it("ignoriert Freitext bei Fakten-Fragen", () => {
+    expect(run(fact, "1999")).toMatchObject({ correct: false, timedOut: true });
+  });
+});
