@@ -5,8 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 NAME=quizit-migration-test
 docker rm -f "$NAME" >/dev/null 2>&1 || true
-docker run -d --name "$NAME" -e POSTGRES_PASSWORD=postgres postgres:17-alpine >/dev/null
-trap 'docker rm -f "$NAME" >/dev/null' EXIT
+docker run -d --name "$NAME" ${DB_DOCKER_ARGS:-} -e POSTGRES_PASSWORD=postgres postgres:17-alpine >/dev/null
+if [ "${KEEP_DB:-}" != "1" ]; then trap 'docker rm -f "$NAME" >/dev/null' EXIT; fi
 until docker exec "$NAME" pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
 sleep 1
 psql() { docker exec -i "$NAME" psql -U postgres -v ON_ERROR_STOP=1 -q "$@"; }
@@ -48,6 +48,40 @@ exception when insufficient_privilege then null;
 end $$;
 do $$ begin
   if (select count(*) from public.categories) <> 5 then raise exception 'Seed-Kategorien fehlen'; end if;
+end $$;
+reset role;
+-- Testdaten als Server (Superuser = wie Secret Key)
+insert into public.movies (id, source, external_id, title, title_de, year, attribution)
+  values ('10000000-0000-0000-0000-000000000001', 'tmdb', '603', 'The Matrix', 'Matrix', 1999, 'TMDB');
+insert into public.media_assets (id, movie_id, type, provider, storage_path, license_type, license_source, approved)
+  values ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'image', 'tmdb', '/x.jpg', 'tmdb-api', 'TMDB', false);
+insert into public.questions (id, category_id, movie_id, media_asset_id, type, prompt, source, verified)
+  values ('30000000-0000-0000-0000-000000000001', (select id from public.categories where slug = 'pixel'),
+          '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'pixel_reveal', 'Welcher Film?', 'tmdb', true);
+insert into public.answers (question_id, text, is_correct) values
+  ('30000000-0000-0000-0000-000000000001', 'Matrix', true),
+  ('30000000-0000-0000-0000-000000000001', 'Inception', false);
+do $$ begin
+  insert into public.answers (question_id, text, is_correct) values ('30000000-0000-0000-0000-000000000001', 'Tron', true);
+  raise exception 'Zweite richtige Antwort wurde akzeptiert';
+exception when unique_violation then null;
+end $$;
+do $$ begin
+  insert into public.questions (category_id, type, prompt, source) values (1, 'pixel_reveal', 'ohne Bild', 'x');
+  raise exception 'Pixel-Frage ohne Bild wurde akzeptiert';
+exception when check_violation then null;
+end $$;
+do $$ begin
+  if (select count(*) from public.live_questions) <> 0 then raise exception 'Frage ohne Bildfreigabe ist live'; end if;
+  update public.media_assets set approved = true;
+  if (select count(*) from public.live_questions) <> 1 then raise exception 'Freigegebene Frage fehlt'; end if;
+end $$;
+set role anon;
+do $$ begin
+  if (select count(*) from public.movies) <> 1 then raise exception 'Filme nicht öffentlich lesbar'; end if;
+  if (select count(*) from public.questions) <> 0 then raise exception 'Fragen für anon sichtbar'; end if;
+  if (select count(*) from public.answers) <> 0 then raise exception 'Antworten für anon sichtbar'; end if;
+  if (select count(*) from public.media_assets) <> 0 then raise exception 'Medien für anon sichtbar'; end if;
 end $$;
 SQL
 echo "✓ Migrationen und RLS-Prüfungen erfolgreich"
