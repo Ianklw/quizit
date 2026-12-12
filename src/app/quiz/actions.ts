@@ -46,6 +46,7 @@ export async function startClassicGame(input: { category: CategorySlug | null })
 const answerSchema = z.object({
   questionId: z.string().min(1).max(64),
   optionId: z.string().min(1).max(64).nullable(),
+  text: z.string().max(120).nullable().optional(),
 });
 
 export type AnswerResult =
@@ -64,8 +65,9 @@ export type AnswerResult =
 export async function submitAnswer(input: {
   questionId: string;
   optionId: string | null;
+  text?: string | null;
 }): Promise<AnswerResult> {
-  const { questionId, optionId } = answerSchema.parse(input);
+  const { questionId, optionId, text } = answerSchema.parse(input);
   const state = await readGameState();
   if (!state) return { ok: false, error: "no-game" };
 
@@ -75,7 +77,15 @@ export async function submitAnswer(input: {
   const secret = getSessionSecret();
   try {
     const now = Date.now();
-    const outcome = answerQuestion({ state, question, questionId, selectedOptionId: optionId, now, secret });
+    const outcome = answerQuestion({
+      state,
+      question,
+      questionId,
+      selectedOptionId: optionId,
+      selectedText: text,
+      now,
+      secret,
+    });
     let nextState = outcome.state;
     let next: PublicQuestion | null = null;
     if (!isFinished(nextState)) {

@@ -136,7 +136,14 @@
     "restart": "Neue Runde",
     "dailyNotice": "Die Daily Challenge folgt bald. Bis dahin: eine Runde Klassisch.",
     "pixelStage": "Stufe {stage} von {total}",
-    "pixelAlt": "Verpixeltes Filmbild, Stufe {stage} von {total}"
+    "pixelAlt": "Verpixeltes Filmbild, Stufe {stage} von {total}",
+    "typeLabel": "Filmtitel eingeben",
+    "typePlaceholder": "Filmtitel eintippen …",
+    "typeSubmit": "Antworten",
+    "switchToType": "Lieber tippen?",
+    "switchToChoice": "Zurück zur Auswahl",
+    "yourAnswer": "Deine Antwort: {answer}",
+    "correctTitle": "Richtig wäre: {answer}"
   },
   "result": {
     "title": "Dein Ergebnis",
