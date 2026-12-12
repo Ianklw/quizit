@@ -37,6 +37,8 @@ export function DesktopNav() {
 /** Mobile: Tab-Leiste unten, gut mit dem Daumen erreichbar. */
 export function MobileTabBar() {
   const pathname = usePathname();
+  // Im Quiz-Screen keine Ablenkung und mehr Platz für die Antworten.
+  if (pathname === "/quiz") return null;
   return (
     <nav
       aria-label={t("nav.mainNav")}

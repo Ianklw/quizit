@@ -117,7 +117,7 @@
   },
   "quiz": {
     "modeName": "Klassisch",
-    "intro": "10 Fragen, 4 Antworten, 15 Sekunden pro Frage. Je schneller du richtig liegst, desto mehr Punkte gibt es.",
+    "intro": "10 Fragen, 4 Antworten, 15 Sekunden pro Frage. Je schneller du richtig liegst, desto mehr Punkte gibt es. Beim Pixel-Reveal zählt, bei welcher Stufe du den Film erkennst.",
     "chooseCategory": "Kategorie",
     "mixed": "Gemischt",
     "soon": "bald",
@@ -134,7 +134,9 @@
     "errorNoQuestions": "Für diese Auswahl gibt es noch keine freigegebenen Fragen.",
     "errorGeneric": "Da ist etwas schiefgelaufen. Starte bitte eine neue Runde.",
     "restart": "Neue Runde",
-    "dailyNotice": "Die Daily Challenge folgt bald. Bis dahin: eine Runde Klassisch."
+    "dailyNotice": "Die Daily Challenge folgt bald. Bis dahin: eine Runde Klassisch.",
+    "pixelStage": "Stufe {stage} von {total}",
+    "pixelAlt": "Verpixeltes Filmbild, Stufe {stage} von {total}"
   },
   "result": {
     "title": "Dein Ergebnis",
