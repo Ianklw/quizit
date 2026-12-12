@@ -145,3 +145,53 @@ describe("answerQuestion", () => {
     ).toThrow(GameError);
   });
 });
+
+describe("Pixel-Reveal", () => {
+  const pixel: Question = {
+    ...q("p"),
+    type: "pixel",
+    prompt: "Welcher Film ist das?",
+    mediaAssetId: "asset-p",
+  };
+  const pixelStart = () =>
+    createSession({ id: "spiel-pixel1", questions: [pixel], category: "pixel", now: 0 });
+
+  it("liefert signierte URLs für alle 5 Stufen, aber keine Antwort", () => {
+    const pub = toPublicQuestion(pixelStart(), pixel, SECRET);
+    expect(pub.media?.stageUrls).toHaveLength(5);
+    expect(pub.media?.stageUrls[0]).toMatch(/^\/api\/pixel\/p\/1\?s=/);
+    expect(JSON.stringify(pub)).not.toContain("asset-p");
+  });
+
+  it("vergibt Punkte nach Stufe", () => {
+    const state = pixelStart();
+    const correctId = optionId(SECRET, state.id, "p", "richtig-p");
+    const at = (ms: number) =>
+      answerQuestion({
+        state,
+        question: pixel,
+        questionId: "p",
+        selectedOptionId: correctId,
+        now: ms,
+        secret: SECRET,
+      }).record;
+    expect(at(1_000)).toMatchObject({ points: 250, revealStage: 1 });
+    expect(at(4_000)).toMatchObject({ points: 200, revealStage: 2 });
+    expect(at(7_000)).toMatchObject({ points: 160, revealStage: 3 });
+    expect(at(10_000)).toMatchObject({ points: 130, revealStage: 4 });
+    expect(at(14_000)).toMatchObject({ points: 100, revealStage: 5 });
+    expect(at(30_000)).toMatchObject({ points: 0, timedOut: true });
+  });
+
+  it("gibt für falsche Pixel-Antworten 0 Punkte", () => {
+    const out = answerQuestion({
+      state: pixelStart(),
+      question: pixel,
+      questionId: "p",
+      selectedOptionId: "x",
+      now: 1_000,
+      secret: SECRET,
+    });
+    expect(out.record).toMatchObject({ correct: false, points: 0, revealStage: 1 });
+  });
+});

@@ -10,6 +10,7 @@ import { t } from "@/i18n/translate";
 import { FEEDBACK_DELAY_MS } from "@/lib/game/scoring";
 import type { CategorySlug, PublicQuestion } from "@/lib/game/types";
 import { cn } from "@/lib/utils";
+import { PixelReveal } from "./pixel-reveal";
 import { QuizTimer } from "./quiz-timer";
 
 type Feedback = Extract<AnswerResult, { ok: true }> & { selectedId: string | null };
@@ -24,7 +25,7 @@ const CATEGORY_CHOICES: { value: CategorySlug | null; label: string; disabled?: 
   { value: null, label: t("quiz.mixed") },
   { value: "handlung", label: t("categories.plot.name") },
   { value: "fakten", label: t("categories.facts.name") },
-  { value: null, label: `${t("categories.pixel.name")} (${t("quiz.soon")})`, disabled: true },
+  { value: "pixel", label: t("categories.pixel.name") },
   { value: null, label: `${t("categories.soundtrack.name")} (${t("quiz.soon")})`, disabled: true },
 ];
 
@@ -33,7 +34,7 @@ function vibrate(pattern: number | number[]) {
 }
 
 function parseCategory(value: string | null): CategorySlug | null {
-  return value === "handlung" || value === "fakten" ? value : null;
+  return value === "pixel" || value === "handlung" || value === "fakten" ? value : null;
 }
 
 export function QuizGame() {
@@ -165,11 +166,21 @@ export function QuizGame() {
           transition={{ duration: 0.25 }}
           className="flex flex-col gap-5"
         >
-          <Card className="min-h-32 p-6">
+          {question.media?.kind === "pixel" ? (
+            <PixelReveal
+              stageUrls={question.media.stageUrls}
+              stageIntervalMs={question.media.stageIntervalMs}
+              revealed={!!feedback}
+            />
+          ) : null}
+          <Card className={cn("p-6", !question.media && "min-h-32")}>
             <h1 className="font-display text-xl leading-snug font-bold md:text-2xl">{question.prompt}</h1>
           </Card>
 
-          <ul className="grid gap-3 sm:grid-cols-2" aria-label={t("quiz.answersLabel")}>
+          <ul
+            className={cn("grid gap-3 sm:grid-cols-2", question.media && "grid-cols-2")}
+            aria-label={t("quiz.answersLabel")}
+          >
             {question.options.map((option) => {
               const isCorrect = feedback?.correctOptionId === option.id;
               const isWrongPick = feedback && feedback.selectedId === option.id && !isCorrect;

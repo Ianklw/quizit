@@ -16,16 +16,14 @@ import {
   markQuestionServed,
   toPublicQuestion,
 } from "@/lib/game/session";
-import type { PublicQuestion } from "@/lib/game/types";
+import { CATEGORY_SLUGS, type CategorySlug, type PublicQuestion } from "@/lib/game/types";
 
-const startSchema = z.object({ category: z.enum(["handlung", "fakten"]).nullable() });
+const startSchema = z.object({ category: z.enum(CATEGORY_SLUGS).nullable() });
 
 export type StartResult = { ok: true; question: PublicQuestion } | { ok: false; error: "no-questions" };
 
 /** Startet eine Klassisch-Runde. Die Fragenreihenfolge und die Startzeit legt der Server fest. */
-export async function startClassicGame(input: {
-  category: "handlung" | "fakten" | null;
-}): Promise<StartResult> {
+export async function startClassicGame(input: { category: CategorySlug | null }): Promise<StartResult> {
   const { category } = startSchema.parse(input);
   const id = randomUUID();
   const pool = await questionRepository.all();

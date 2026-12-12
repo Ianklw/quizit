@@ -471,4 +471,38 @@ const facts: Question[] = [
   ]),
 ];
 
-export const seedQuestions: readonly Question[] = [...plot, ...facts];
+/**
+ * Pixel-Reveal mit eigenen Platzhalterbildern (Filmtitel als Text, kein Filmmaterial).
+ * Nur für die Entwicklung des Ablaufs; echte Bilder folgen in Phase 3.
+ */
+const pixelFilms: [string, string, string, number][] = [
+  ["ph-matrix", "Matrix", "The Matrix", 1999],
+  ["ph-titanic", "Titanic", "Titanic", 1997],
+  ["ph-jurassic-park", "Jurassic Park", "Jurassic Park", 1993],
+  ["ph-der-weisse-hai", "Der weisse Hai", "Jaws", 1975],
+  ["ph-inception", "Inception", "Inception", 2010],
+  ["ph-forrest-gump", "Forrest Gump", "Forrest Gump", 1994],
+  ["ph-toy-story", "Toy Story", "Toy Story", 1995],
+  ["ph-findet-nemo", "Findet Nemo", "Finding Nemo", 2003],
+  ["ph-der-pate", "Der Pate", "The Godfather", 1972],
+  ["ph-interstellar", "Interstellar", "Interstellar", 2014],
+];
+
+const pixel: Question[] = pixelFilms.map(([assetId, titleDe, title, y], i) => ({
+  id: `pixel-${String(i + 1).padStart(3, "0")}`,
+  type: "pixel",
+  prompt: "Welcher Film ist das?",
+  correct: titleDe,
+  distractors: [1, 3, 6].map((offset) => pixelFilms[(i + offset) % pixelFilms.length][1]) as unknown as [
+    string,
+    string,
+    string,
+  ],
+  movie: { title, titleDe, year: y },
+  difficulty: 1,
+  source: "Entwicklungs-Platzhalter (Quizit!)",
+  verified: false,
+  mediaAssetId: assetId,
+}));
+
+export const seedQuestions: readonly Question[] = [...pixel, ...plot, ...facts];
