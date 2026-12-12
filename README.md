@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quizit! – Das Film-Quiz
 
-## Getting Started
+Mobile-first Quiz-Website für Filmfans (CH/DE/AT). Next.js (App Router) + TypeScript + Tailwind + Supabase.
 
-First, run the development server:
+## Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # Supabase-Werte eintragen (optional, ohne läuft die App als Gast)
+pnpm dev                      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Befehle
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Befehl                                             | Zweck                                                                  |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `pnpm dev`                                         | Entwicklungsserver                                                     |
+| `pnpm build` / `pnpm start`                        | Produktions-Build und -Server                                          |
+| `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | Codequalität                                                           |
+| `pnpm test`                                        | Unit-Tests (Vitest)                                                    |
+| `pnpm test:e2e`                                    | E2E-Tests (Playwright, mobil 375 px und Desktop; braucht `pnpm build`) |
+| `pnpm test:db`                                     | Migrationen + RLS-Prüfungen gegen Postgres in Docker                   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur
 
-## Learn More
+- `src/app` – Seiten (deutsche Routen: `/kategorien`, `/quiz`, `/rangliste` …)
+- `src/components` – Layout und UI-Bausteine (Neon-Design)
+- `src/i18n` – Texte (`de-CH` Standard, `en` vorbereitet). Keine Texte fest im Code, kein ß.
+- `src/lib/supabase` – Supabase-Clients für Browser, Server und Proxy
+- `supabase/migrations` – Datenbankschema mit Row Level Security
+- `src/app/globals.css` – Design-Tokens (Farben, Glow, Touch-Grössen)
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase einrichten
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Projekt in einer EU-Region anlegen.
+2. URL und Publishable Key in `.env.local` eintragen.
+3. Migrationen anwenden: `supabase link` und `supabase db push` (Supabase CLI).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Quellen
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Filmdaten über die TMDB-API (nicht-kommerzielle Nutzung, Quellenhinweis im Footer).

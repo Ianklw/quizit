@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "Quizit! – Das Film-Quiz",
+    "description": "Kurze Film-Quiz-Runden: allein, gegen Freunde oder in der täglichen Challenge."
+  },
+  "nav": {
+    "home": "Start",
+    "categories": "Kategorien",
+    "leaderboard": "Rangliste",
+    "multiplayer": "Multiplayer",
+    "profile": "Profil",
+    "quickPlay": "Schnell spielen",
+    "mainNav": "Hauptnavigation",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "home": {
+    "daily": {
+      "eyebrow": "Daily Challenge",
+      "title": "5 Fragen. Für alle dieselben.",
+      "text": "Jeden Tag neu. Vergleiche dein Ergebnis mit Freunden.",
+      "cta": "Challenge starten",
+      "date": "Challenge vom {date}"
+    },
+    "categoriesTitle": "Kategorien",
+    "modesTitle": "Spielmodi",
+    "comingSoon": "Bald verfügbar"
+  },
+  "categories": {
+    "pixel": {
+      "name": "Pixel-Reveal",
+      "text": "Erkenne den Film, bevor das Bild scharf wird."
+    },
+    "plot": {
+      "name": "Handlung",
+      "text": "Ein Satz, ein Film. Welcher ist es?"
+    },
+    "facts": {
+      "name": "Fakten",
+      "text": "Erscheinungsjahr, Regie und Besetzung."
+    },
+    "soundtrack": {
+      "name": "Soundtrack",
+      "text": "Erkenne den Film an seiner Musik."
+    }
+  },
+  "modes": {
+    "classic": { "name": "Klassisch", "text": "10 Fragen, 4 Antworten" },
+    "timeAttack": { "name": "Zeitdruck", "text": "60 Sekunden, so viele wie möglich" },
+    "survival": { "name": "Survival", "text": "Ein Fehler, und es ist vorbei" },
+    "multiplayer": { "name": "Multiplayer", "text": "Bis zu 8 Spieler mit Lobby-Code" }
+  },
+  "pages": {
+    "categories": { "title": "Kategorien", "text": "Wähle eine Kategorie und einen Spielmodus." },
+    "quiz": { "title": "Quiz", "text": "Der Quiz-Screen folgt in Phase 1." },
+    "result": { "title": "Ergebnis", "text": "Der Ergebnis-Screen folgt in Phase 1." },
+    "leaderboard": { "title": "Rangliste", "text": "Ranglisten folgen in Phase 5." },
+    "profile": { "title": "Profil", "text": "Statistiken, Badges und Verlauf folgen in Phase 5." },
+    "multiplayer": { "title": "Multiplayer", "text": "Lobbys mit 4-stelligem Code folgen in Phase 9." },
+    "admin": { "title": "Admin", "text": "Fragen erstellen und prüfen folgt in Phase 7." },
+    "imprint": {
+      "title": "Impressum",
+      "text": "Platzhalter. Die Angaben zum Betreiber werden vor dem Launch ergänzt und juristisch geprüft."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "text": "Platzhalter. Quizit! setzt derzeit keine Tracking-Cookies und keine Werbung ein. Der vollständige Text wird vor dem Launch nach DSG und DSGVO erstellt und juristisch geprüft."
+    },
+    "terms": {
+      "title": "AGB",
+      "text": "Platzhalter. Die Nutzungsbedingungen werden vor dem Launch erstellt und juristisch geprüft."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Diese Szene wurde wohl herausgeschnitten.",
+      "back": "Zur Startseite"
+    }
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "tmdbNotice": "Dieses Produkt verwendet die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.",
+    "copyright": "© {year} Quizit!"
+  }
+}

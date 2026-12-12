@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/*
+ * Quizit! Design-Tokens – Kino-/Neon-Ästhetik
+ * Dark Mode ist Standard. Farben als Tailwind-Theme-Variablen,
+ * nutzbar z. B. als bg-night-900, text-neon-magenta, shadow-glow-cyan.
+ */
+@theme {
+  /* Hintergrund: tiefes Schwarzblau */
+  --color-night-950: #04050f;
+  --color-night-900: #070a1c;
+  --color-night-800: #0d1230;
+  --color-night-700: #151b45;
+  --color-night-600: #222a5e;
+
+  /* Text */
+  --color-ink: #eef1ff;
+  --color-ink-muted: #9aa3d0;
+
+  /* Neon-Akzente */
+  --color-neon-magenta: #ff2bd6;
+  --color-neon-magenta-soft: #ff7ae6;
+  --color-neon-cyan: #22e6ff;
+  --color-neon-cyan-soft: #8cf3ff;
+
+  /* Feedback */
+  --color-correct: #2bff88;
+  --color-wrong: #ff3b5c;
+  --color-gold: #ffd23f;
+
+  /* Schriften (von next/font gesetzt) */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+
+  /* Neon-Glow */
+  --shadow-glow-magenta: 0 0 0 1px rgb(255 43 214 / 0.6), 0 0 18px rgb(255 43 214 / 0.45);
+  --shadow-glow-cyan: 0 0 0 1px rgb(34 230 255 / 0.6), 0 0 18px rgb(34 230 255 / 0.45);
+
+  /* Daumenfreundliche Mindesthöhe für Antwort-Buttons */
+  --spacing-touch: 3.5rem;
+
+  --radius-card: 1.25rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-night-950);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(255 43 214 / 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 10%, rgb(34 230 255 / 0.12), transparent 60%), var(--color-night-950);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+}
+
+@utility text-glow-magenta {
+  text-shadow: 0 0 12px rgb(255 43 214 / 0.7);
+}
+
+@utility text-glow-cyan {
+  text-shadow: 0 0 12px rgb(34 230 255 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
