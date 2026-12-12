@@ -4,6 +4,7 @@ import { isInTime, computePoints, QUESTION_TIME_MS } from "./scoring";
 import { pixelStageUrl } from "./pixel-url";
 import { pointsForStage, STAGE_COUNT, STAGE_INTERVAL_MS, stageAt, type Stage } from "./pixel";
 import { CATEGORY_SLUGS } from "./types";
+import { titleMatches } from "../movies/title-match";
 import { optionId } from "./token";
 import type { PublicQuestion, Question } from "./types";
 
@@ -107,10 +108,12 @@ export function answerQuestion(params: {
   question: Question;
   questionId: string;
   selectedOptionId: string | null;
+  /** Freitext-Antwort (nur Film-Titel-Fragen: Pixel-Reveal, Handlung) */
+  selectedText?: string | null;
   now: number;
   secret: string;
 }): AnswerOutcome {
-  const { state, question, questionId, selectedOptionId, now, secret } = params;
+  const { state, question, questionId, selectedOptionId, selectedText, now, secret } = params;
   if (isFinished(state)) throw new GameError("finished");
   if (state.questionIds[state.index] !== questionId || question.id !== questionId) {
     throw new GameError("wrong-question");
@@ -118,7 +121,12 @@ export function answerQuestion(params: {
 
   const correctOptionId = optionId(secret, state.id, question.id, question.correct);
   const responseMs = Math.max(0, now - state.questionStartedAt);
-  const correct = selectedOptionId !== null && selectedOptionId === correctOptionId;
+  const acceptsText = question.type === "pixel" || question.type === "plot";
+  const answeredByText = acceptsText && !!selectedText?.trim();
+  const correct = answeredByText
+    ? titleMatches(selectedText!, [question.correct, question.movie.titleDe, question.movie.title])
+    : selectedOptionId !== null && selectedOptionId === correctOptionId;
+  const gaveAnswer = answeredByText || selectedOptionId !== null;
   const isPixel = question.type === "pixel";
   const revealStage = isPixel ? stageAt(responseMs) : null;
   const points = isPixel
@@ -129,7 +137,7 @@ export function answerQuestion(params: {
   const record: AnswerRecord = {
     questionId,
     correct: correct && points > 0,
-    timedOut: selectedOptionId === null || (correct && points === 0),
+    timedOut: !gaveAnswer || (correct && points === 0),
     responseMs,
     points,
     ...(isPixel ? { revealStage } : {}),

@@ -36,6 +36,15 @@ pnpm dev                      # http://localhost:3000
 2. URL und Publishable Key in `.env.local` eintragen.
 3. Migrationen anwenden: `supabase link` und `supabase db push` (Supabase CLI).
 
+## Filmdatenbank (TMDB)
+
+1. In `.env.local` (oder in der Umgebung) setzen: `TMDB_API_READ_TOKEN`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
+2. Import starten: `pnpm import:tmdb 25` (25 Seiten = 500 populäre Filme). Wiederholbar, keine Duplikate.
+3. Neue Fragen sind ungeprüft (`verified = false`), Bilder nicht freigegeben (`approved = false`).
+   Live erscheinen nur geprüfte Fragen mit freigegebenem Bild; für Vorschauen `QUIZ_INCLUDE_UNVERIFIED=true`.
+
+Ohne Supabase-Zugang spielt die App mit den Seed-Fragen aus `src/content`.
+
 ## Quellen
 
 Filmdaten über die TMDB-API (nicht-kommerzielle Nutzung, Quellenhinweis im Footer).

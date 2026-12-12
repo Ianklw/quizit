@@ -12,8 +12,9 @@ import type { CategorySlug, PublicQuestion } from "@/lib/game/types";
 import { cn } from "@/lib/utils";
 import { PixelReveal } from "./pixel-reveal";
 import { QuizTimer } from "./quiz-timer";
+import { TitleInput } from "./title-input";
 
-type Feedback = Extract<AnswerResult, { ok: true }> & { selectedId: string | null };
+type Feedback = Extract<AnswerResult, { ok: true }> & { selectedId: string | null; typedText: string | null };
 
 type Phase =
   | { kind: "start" }
@@ -57,19 +58,28 @@ export function QuizGame() {
       setPhase({ kind: "question", question: result.question, score: 0 });
     });
 
-  const answer = useCallback((question: PublicQuestion, optionId: string | null) => {
-    if (answering.current) return;
-    answering.current = true;
-    startTransition(async () => {
-      const result = await submitAnswer({ questionId: question.id, optionId });
-      if (!result.ok) {
-        setPhase({ kind: "error", message: t("quiz.errorGeneric") });
-        return;
-      }
-      vibrate(result.correct ? 30 : [70, 40, 70]);
-      setPhase({ kind: "feedback", question, feedback: { ...result, selectedId: optionId } });
-    });
-  }, []);
+  const [typing, setTyping] = useState(false);
+
+  const answer = useCallback(
+    (question: PublicQuestion, optionId: string | null, text: string | null = null) => {
+      if (answering.current) return;
+      answering.current = true;
+      startTransition(async () => {
+        const result = await submitAnswer({ questionId: question.id, optionId, text });
+        if (!result.ok) {
+          setPhase({ kind: "error", message: t("quiz.errorGeneric") });
+          return;
+        }
+        vibrate(result.correct ? 30 : [70, 40, 70]);
+        setPhase({
+          kind: "feedback",
+          question,
+          feedback: { ...result, selectedId: optionId, typedText: text },
+        });
+      });
+    },
+    [],
+  );
 
   // Nach dem Feedback zur nächsten Frage oder zum Ergebnis.
   useEffect(() => {
@@ -78,6 +88,7 @@ export function QuizGame() {
     const timer = setTimeout(() => {
       if (feedback.next) {
         answering.current = false;
+        setTyping(false);
         setPhase({ kind: "question", question: feedback.next, score: feedback.score });
       } else {
         router.push("/ergebnis");
@@ -177,38 +188,56 @@ export function QuizGame() {
             <h1 className="font-display text-xl leading-snug font-bold md:text-2xl">{question.prompt}</h1>
           </Card>
 
-          <ul
-            className={cn("grid gap-3 sm:grid-cols-2", question.media && "grid-cols-2")}
-            aria-label={t("quiz.answersLabel")}
-          >
-            {question.options.map((option) => {
-              const isCorrect = feedback?.correctOptionId === option.id;
-              const isWrongPick = feedback && feedback.selectedId === option.id && !isCorrect;
-              return (
-                <li key={option.id}>
-                  <motion.button
-                    type="button"
-                    disabled={!!feedback || pending}
-                    onClick={() => answer(question, option.id)}
-                    animate={
-                      isWrongPick ? { x: [0, -10, 10, -6, 6, 0] } : isCorrect ? { scale: [1, 1.04, 1] } : {}
-                    }
-                    transition={{ duration: 0.4 }}
-                    className={cn(
-                      "flex min-h-touch w-full items-center rounded-2xl border-2 px-5 py-4 text-left text-base font-semibold transition md:text-lg",
-                      "border-night-600 bg-night-800",
-                      !feedback && "hover:border-neon-magenta hover:shadow-glow-magenta",
-                      feedback && "opacity-50",
-                      isCorrect && "border-correct bg-correct/15 text-correct opacity-100",
-                      isWrongPick && "border-wrong bg-wrong/15 text-wrong opacity-100",
-                    )}
-                  >
-                    {option.text}
-                  </motion.button>
-                </li>
-              );
-            })}
-          </ul>
+          {typing && !feedback ? (
+            <TitleInput disabled={pending} onSubmit={(text) => answer(question, null, text)} />
+          ) : (
+            <ul
+              className={cn("grid gap-3 sm:grid-cols-2", question.media && "grid-cols-2")}
+              aria-label={t("quiz.answersLabel")}
+            >
+              {question.options.map((option) => {
+                const isCorrect = feedback?.correctOptionId === option.id;
+                const isWrongPick = feedback && feedback.selectedId === option.id && !isCorrect;
+                return (
+                  <li key={option.id}>
+                    <motion.button
+                      type="button"
+                      disabled={!!feedback || pending}
+                      onClick={() => answer(question, option.id)}
+                      animate={
+                        isWrongPick ? { x: [0, -10, 10, -6, 6, 0] } : isCorrect ? { scale: [1, 1.04, 1] } : {}
+                      }
+                      transition={{ duration: 0.4 }}
+                      className={cn(
+                        "flex min-h-touch w-full items-center rounded-2xl border-2 px-5 py-4 text-left text-base font-semibold transition md:text-lg",
+                        "border-night-600 bg-night-800",
+                        !feedback && "hover:border-neon-magenta hover:shadow-glow-magenta",
+                        feedback && "opacity-50",
+                        isCorrect && "border-correct bg-correct/15 text-correct opacity-100",
+                        isWrongPick && "border-wrong bg-wrong/15 text-wrong opacity-100",
+                      )}
+                    >
+                      {option.text}
+                    </motion.button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {feedback?.typedText ? (
+            <p className="text-center text-sm text-ink-muted">
+              {t("quiz.yourAnswer", { answer: feedback.typedText })}
+            </p>
+          ) : null}
+          {(question.type === "pixel" || question.type === "plot") && !feedback ? (
+            <button
+              type="button"
+              onClick={() => setTyping((v) => !v)}
+              className="self-center text-sm font-semibold text-neon-cyan underline-offset-4 hover:underline"
+            >
+              {typing ? t("quiz.switchToChoice") : t("quiz.switchToType")}
+            </button>
+          ) : null}
         </motion.div>
       </AnimatePresence>
 

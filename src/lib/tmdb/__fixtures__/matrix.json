@@ -1,0 +1,32 @@
+{
+  "id": 603,
+  "title": "Matrix",
+  "original_title": "The Matrix",
+  "original_language": "en",
+  "release_date": "1999-03-31",
+  "popularity": 80.5,
+  "adult": false,
+  "genres": [
+    { "id": 28, "name": "Action" },
+    { "id": 878, "name": "Science Fiction" }
+  ],
+  "credits": {
+    "cast": [
+      { "name": "Laurence Fishburne", "character": "Morpheus", "order": 1 },
+      { "name": "Keanu Reeves", "character": "Thomas A. Anderson / Neo", "order": 0 },
+      { "name": "Carrie-Anne Moss", "character": "Trinity", "order": 2 }
+    ],
+    "crew": [
+      { "name": "Lana Wachowski", "job": "Director" },
+      { "name": "Lilly Wachowski", "job": "Director" },
+      { "name": "Joel Silver", "job": "Producer" }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      { "file_path": "/mit-text.jpg", "iso_639_1": "en", "vote_average": 9 },
+      { "file_path": "/ohne-text-gut.jpg", "iso_639_1": null, "vote_average": 6 },
+      { "file_path": "/ohne-text-schwach.jpg", "iso_639_1": null, "vote_average": 3 }
+    ]
+  }
+}
