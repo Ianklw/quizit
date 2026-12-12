@@ -17,5 +17,13 @@ export default defineConfig({
   ],
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: `pnpm start --port ${port}`, port, reuseExistingServer: !process.env.CI },
+    : {
+        command: `pnpm start --port ${port}`,
+        port,
+        reuseExistingServer: !process.env.CI,
+        env: {
+          QUIZ_INCLUDE_UNVERIFIED: "true",
+          QUIZ_SESSION_SECRET: "e2e-test-secret-mindestens-32-zeichen-lang",
+        },
+      },
 });
